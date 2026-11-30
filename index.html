@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080910">
+  <meta name="description" content="CRIS DIPLO — La musica non ha confini. Scopri la musica, i video e i canali ufficiali.">
+  <meta property="og:title" content="CRIS DIPLO — Sito ufficiale">
+  <meta property="og:description" content="La musica non ha confini. Ascolta CRIS DIPLO e segui i canali ufficiali.">
+  <meta property="og:type" content="website">
+  <title>CRIS DIPLO | Sito ufficiale</title>
+  <style>
+    :root{--bg:#080910;--panel:#111321;--text:#f7f7fb;--muted:#a8adbf;--violet:#9b70ff;--blue:#43c7ff;--line:rgba(255,255,255,.11)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,9,16,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:950;letter-spacing:.13em;font-size:1.18rem}
+    .brand span{color:var(--violet)}
+    nav{display:flex;gap:24px;align-items:center}
+    nav a{font-size:.82rem;color:#d7d9e3;letter-spacing:.08em;text-transform:uppercase}
+    nav a:hover{color:var(--blue)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px;font-size:1.2rem}
+    .hero{min-height:690px;display:grid;place-items:center;position:relative;overflow:hidden;text-align:center;padding:100px 0 90px}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero:before{width:620px;height:620px;background:radial-gradient(circle,rgba(115,66,220,.25),transparent 68%);top:-170px;left:-180px}
+    .hero:after{width:700px;height:700px;background:radial-gradient(circle,rgba(25,160,220,.16),transparent 68%);right:-250px;bottom:-300px}
+    .hero-inner{position:relative;z-index:1}
+    .eyebrow{font-size:.76rem;letter-spacing:.32em;color:var(--blue);text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(3.2rem,10vw,7.8rem);line-height:.98;letter-spacing:.08em;margin:22px 0 14px;font-weight:950;text-shadow:0 0 42px rgba(155,112,255,.22)}
+    .slogan{font-size:clamp(1rem,2.4vw,1.42rem);letter-spacing:.19em;text-transform:uppercase;color:#d8d5ec;font-weight:700}
+    .intro{max-width:570px;color:var(--muted);margin:24px auto 34px;font-size:1.03rem}
+    .wave{height:72px;display:flex;align-items:center;justify-content:center;gap:5px;margin:38px auto 34px;opacity:.85}
+    .wave i{display:block;width:4px;border-radius:9px;background:linear-gradient(180deg,var(--blue),var(--violet));height:var(--h);box-shadow:0 0 13px rgba(121,113,255,.5)}
+    .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:850;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(100deg,#7547d8,#286dba);border:0;box-shadow:0 10px 32px rgba(93,70,200,.25)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+    section{padding:88px 0}
+    .section-kicker{color:var(--blue);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;font-weight:850}
+    h2{font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;margin:12px 0 14px;letter-spacing:-.04em}
+    .lead{color:var(--muted);max-width:650px;margin:0 0 32px}
+    .music-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+    .panel{background:linear-gradient(145deg,rgba(24,27,45,.96),rgba(13,15,26,.96));border:1px solid var(--line);border-radius:24px;padding:26px;overflow:hidden}
+    .panel h3{margin:0 0 8px;font-size:1.2rem}
+    .panel p{color:var(--muted);margin:0 0 20px}
+    .spotify-frame{width:100%;height:352px;border:0;border-radius:14px;background:#171923}
+    .video-card{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 80% 10%,rgba(73,119,255,.22),transparent 45%),linear-gradient(145deg,#19172c,#0f111c)}
+    .video-symbol{height:170px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;margin:14px 0 22px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 11px)}
+    .play{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9b70ff,#36bdf4);font-size:1.7rem;padding-left:4px;box-shadow:0 0 38px rgba(113,105,255,.38)}
+    .socials{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .social{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:.2s}
+    .social:hover{border-color:rgba(155,112,255,.7);transform:translateY(-3px)}
+    .social strong{display:block;font-size:1.05rem;margin-bottom:5px}
+    .social small{color:var(--muted)}
+    .social .arrow{display:block;color:var(--blue);font-size:.8rem;margin-top:18px;font-weight:800;letter-spacing:.08em}
+    .bio{display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:center}
+    .monogram{aspect-ratio:1;border-radius:28px;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(155,112,255,.3),transparent 55%),linear-gradient(145deg,#171a2a,#0c0e18);font-size:clamp(2.5rem,7vw,5.5rem);font-weight:950;letter-spacing:.08em}
+    .monogram span{color:var(--violet)}
+    .bio-copy{color:var(--muted);font-size:1.04rem}
+    .contact{background:linear-gradient(120deg,rgba(100,67,180,.2),rgba(31,130,180,.12));border:1px solid var(--line);border-radius:26px;padding:36px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.82rem}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footnav{display:flex;gap:18px;flex-wrap:wrap}
+    @media(max-width:780px){
+      .nav{height:66px}.menu{display:block}nav{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#0b0d17;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}nav.open{display:flex}
+      .hero{min-height:610px;padding:80px 0}.music-grid,.bio{grid-template-columns:1fr}.socials{grid-template-columns:repeat(2,1fr)}section{padding:68px 0}
+      .spotify-frame{height:340px}
+    }
+    @media(max-width:420px){.wrap{width:min(100% - 28px,1120px)}.socials{gap:9px}.social{padding:16px}.contact{padding:25px}.slogan{letter-spacing:.12em}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="CRIS DIPLO home">CRIS <span>DIPLO</span></a>
+    <button class="menu" id="menu" aria-label="Apri menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#musica">Musica</a><a href="#video">Video</a><a href="#bio">Bio</a><a href="#social">Social</a><a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Sito ufficiale</div>
+      <h1>CRIS<br>DIPLO</h1>
+      <div class="slogan">La musica non ha confini</div>
+      <div class="wave" aria-hidden="true">
+        <i style="--h:20px"></i><i style="--h:34px"></i><i style="--h:50px"></i><i style="--h:29px"></i><i style="--h:64px"></i><i style="--h:42px"></i><i style="--h:24px"></i><i style="--h:56px"></i><i style="--h:36px"></i><i style="--h:68px"></i><i style="--h:30px"></i><i style="--h:48px"></i><i style="--h:22px"></i><i style="--h:60px"></i><i style="--h:37px"></i><i style="--h:52px"></i><i style="--h:26px"></i><i style="--h:43px"></i><i style="--h:18px"></i>
+      </div>
+      <p class="intro">Benvenuto nel mio mondo musicale. Scopri i brani, guarda i video e seguimi sui canali ufficiali.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://open.spotify.com/artist/7b1QQOjYuWroDjOngsCWva" target="_blank" rel="noopener">Ascolta su Spotify ↗</a>
+        <a class="btn" href="#musica">Scopri la musica</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="musica">
+    <div class="wrap">
+      <div class="section-kicker">Ascolta</div>
+      <h2>La mia musica</h2>
+      <p class="lead">Entra nel profilo Spotify ufficiale e scopri le uscite di CRIS DIPLO.</p>
+      <div class="music-grid">
+        <div class="panel">
+          <h3>CRIS DIPLO su Spotify</h3>
+          <p>Ascolta i brani direttamente da questa pagina.</p>
+          <iframe class="spotify-frame" src="https://open.spotify.com/embed/artist/7b1QQOjYuWroDjOngsCWva?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Profilo Spotify di Cris Diplo"></iframe>
+        </div>
+        <div class="panel video-card" id="video">
+          <div>
+            <div class="section-kicker">Guarda</div>
+            <h3>Video e contenuti</h3>
+            <div class="video-symbol"><div class="play">▶</div></div>
+            <p>Videoclip, contenuti musicali e novità sul canale YouTube ufficiale.</p>
+          </div>
+          <a class="btn primary" href="https://youtube.com/@crisdiplo" target="_blank" rel="noopener">Vai al canale YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bio">
+    <div class="wrap bio">
+      <div class="monogram" aria-label="Monogramma Cris Diplo">CD<span>.</span></div>
+      <div>
+        <div class="section-kicker">L'artista</div>
+        <h2>Un'identità.<br>Un suono senza confini.</h2>
+        <p class="bio-copy">CRIS DIPLO è un progetto musicale in continua evoluzione, nato dalla voglia di sperimentare, mescolare sonorità e trasformare idee ed emozioni in musica. Ogni brano è un nuovo viaggio, con una propria energia e una propria identità.</p>
+        <p class="bio-copy">La musica non ha confini: questo è il mondo di CRIS DIPLO.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="wrap">
+      <div class="section-kicker">Resta in contatto</div>
+      <h2>Seguimi sui social</h2>
+      <p class="lead">Le novità, i video, la musica e i momenti dietro le quinte.</p>
+      <div class="socials">
+        <a class="social" href="https://open.spotify.com/artist/7b1QQOjYuWroDjOngsCWva" target="_blank" rel="noopener"><strong>Spotify</strong><small>Profilo artista</small><span class="arrow">ASCOLTA ↗</span></a>
+        <a class="social" href="https://youtube.com/@crisdiplo" target="_blank" rel="noopener"><strong>YouTube</strong><small>@crisdiplo</small><span class="arrow">GUARDA ↗</span></a>
+        <a class="social" href="https://www.instagram.com/cris_diplo/" target="_blank" rel="noopener"><strong>Instagram</strong><small>@cris_diplo</small><span class="arrow">SEGUIMI ↗</span></a>
+        <a class="social" href="https://www.tiktok.com/@crisdiplo" target="_blank" rel="noopener"><strong>TikTok</strong><small>@crisdiplo</small><span class="arrow">SEGUIMI ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti">
+    <div class="wrap">
+      <div class="contact">
+        <div class="section-kicker">Contatti</div>
+        <h2>Parliamo di musica.</h2>
+        <p class="lead">Per collaborazioni e proposte, contattami attraverso i miei canali ufficiali.</p>
+        <a class="btn primary" href="https://www.instagram.com/cris_diplo/" target="_blank" rel="noopener">Contattami su Instagram ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> CRIS DIPLO. Tutti i diritti riservati.</div>
+    <div class="footnav"><a href="#home">Torna su ↑</a><a href="https://www.instagram.com/cris_diplo/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@crisdiplo" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+</footer>
+<script>
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('nav');
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.textContent='☰';
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
